@@ -12,6 +12,8 @@ in either order. ss-delta keeps mods beside the game in `fs/ux0/rePatch/`.
 The Asia release includes Japanese voices by default, so it needs no
 Undub patch.
 
+A packaged mod can also be a translation: see [Language packs](#language-packs).
+
 A third kind, **texture packs** (replacement images drawn in place of the
 game's textures), isn't installed this way: see [Texture packs](#texture-packs).
 
@@ -73,6 +75,76 @@ shows them.
 * **All mods:** delete `fs/ux0/rePatch/`, or turn **Mods (rePatch)** off to
   keep them without using them. On Android that toggle is the only way to
   turn mods off for now.
+
+## Language packs
+
+A language pack is a packaged mod that translates the game. ss-delta lists
+it beside the game's own languages and uses it only while it is the chosen
+one. It needs release 0.7.0 or newer.
+
+### Using one
+
+1. Add the pack's `.zip` like any other mod ([Add it](#2-add-it)).
+2. Choose its language under **Game → Language** in the settings menu, or
+   set `[game] language` in `ss-delta.ini` to the pack's key (the install
+   log names it), and start the game again. **Mods (rePatch)** must be on.
+3. To go back, choose one of the game's own languages and restart. The
+   pack stays installed; `--remove-mod <id>` takes it out.
+
+Other mods keep working. Where a mod and the language pack replace the same
+file, the pack's is used, and the log says so.
+
+If the pack isn't in the list, the log says why: its key is one of the
+game's own languages, or it runs on a language your region's game doesn't
+have. Only one pack per language can be installed.
+
+### Making one
+
+A language pack is a [packaged mod](BUILDING.md#packaged-mods) with up to
+three more lines in its `ss-delta-mod.json`:
+
+```json
+{
+ "ss-delta-mod": 1,
+ "id": "my-translation",
+ "name": "My translation",
+ "version": "1",
+ "titles": ["PCSA00152", "PCSF00532"],
+ "archive": "resource/data/pack/mount/retail/archive_patch3",
+ "language": "polish",
+ "language_label": "Polski",
+ "base_language": "english"
+}
+```
+
+* `language`: the key `[game] language` takes: lower-case letters, digits
+  and `_`, starting with a letter. It can't be one the game has already.
+* `language_label`: the name in the menu. Without it, the key with a
+  capital letter.
+* `base_language`: the game's own language the pack runs on, whose files it
+  replaces. Without it, `english`. A pack for several regions can name one
+  for each: `{"PCSA00152": "english", "PCSD00079": "chinese_t"}`. The Asia
+  game has no English, so a pack for it has to name one.
+
+The translated files go in `files/<path in the archive>`. Things to know:
+
+* **Start from 1.30's files.** `tools/lspk.py` lists and extracts them. The
+  game has two archives, and a file in `archive_patch3` replaces the one of
+  the same path in `archive`, so translate `archive_patch3`'s copy wherever
+  there is one. The older tables lack the rows that the updates added
+  (names of pacts, offerings and sigils, for example), and the pack's file
+  replaces the newer one whole.
+* **Keep every row and its key.** Change only the text column of a table,
+  and keep the file's encoding and line ends.
+* **Region:** the US game's English text is in the files ending in `_us`,
+  the EU game's in `_ue`. A pack for both needs both.
+* **Test it with other mods.** ss-delta's own `spirits-offerings` mod
+  changes the item names too, and the pack's file wins. In 1.30's
+  English the Spirits' Falconfeather (`601800` in `item_param_text`) is
+  called "test", so give it a real name.
+* **Letters the game's fonts lack** need fonts of your own in the pack.
+
+`tools/djonmarvel-ru.py` builds one from an existing translation.
 
 ## DjonMarvel Russian translation (EU 1.30)
 
