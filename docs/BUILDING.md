@@ -176,6 +176,8 @@ own ([D17](decisions.md)):
 |---|---|
 | `tools/lspk.py` | list, extract and repack the game's LSPK archives (`.pkh`/`.pk`/`.pfs`) |
 | `tools/og-raiments.py` | the original game's raiments mod (D28), a [packaged mod](#packaged-mods) made from the player's dumps of both games; installs it, or writes the `.zip` (`--out`) |
+| `tools/texture-hashes.py` | the names the texture import looks for, for every texture in the player's archives; `--extract` writes them as DDS ([MODS](MODS.md#making-one)) |
+| `tools/hd-textures.py` | a texture pack of the player's own game, upscaled with a model of their choice ([MODS](MODS.md#an-hd-pack-from-your-own-game)) |
 | `tools/button-atlases.py` | write `button_atlases.inc` (texture hashes and symbol boxes for `[game] button_labels`, nothing of the art) from an archive folder |
 | `tools/questmaps.py` | the quest map list from `quest_param.csv` |
 | `tools/map-sweep.ps1` | screenshot every quest map through Stage Select (`-Frames`: at render resolution) |
