@@ -158,6 +158,9 @@ There are two ways to find the names.
   game makes while it runs aren't in the archives; only an export names
   those.
 
+To enlarge the game's own textures without drawing any, see
+[An HD pack from your own game](#an-hd-pack-from-your-own-game).
+
 Things to get right:
 
 * **Gamma:** the same picture has two names, one for each way the game can
@@ -182,6 +185,47 @@ Things to get right:
   drawing.
 * **Speed:** with Custom textures on, textures are hashed in a way that
   costs a little more. Turn it off when you aren't using a pack.
+
+### An HD pack from your own game
+
+`tools/hd-textures.py` makes a whole pack without any drawing: it takes the
+textures from your installed game, enlarges them with an upscaling model on
+your PC and writes them, compressed (BC7) and with mip levels, under the
+right names. The result is made of the game's art, so keep it to yourself:
+share the recipe, not the pack.
+
+1. Install Python 3.10 or newer, [PyTorch](https://pytorch.org/get-started/locally/)
+   for your graphics card, and the rest:
+   ```
+   pip install spandrel etcpak pillow numpy xxhash
+   ```
+2. Download an upscaling model. `RealESRGAN_x4plus.pth` from
+   [Real-ESRGAN's releases](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.1.0)
+   works well. Any model that [spandrel](https://github.com/chaiNNer-org/spandrel)
+   loads will do; each has its own licence.
+3. Try a few textures, then make them all, into the import folder:
+   ```
+   python -I tools/hd-textures.py <vita_fs> <game folder>/ss-delta/textures/import/PCSA00152 --model RealESRGAN_x4plus.pth --limit 50
+   python -I tools/hd-textures.py <vita_fs> <game folder>/ss-delta/textures/import/PCSA00152 --model RealESRGAN_x4plus.pth
+   ```
+   You can stop it at any time; run it again and it goes on.
+4. Turn on **Custom textures** and start the game.
+
+The whole game (US) is about 7,500 textures and 39 GB. Judging by parts of
+it, an RTX 4080 needs one to two hours; a processor alone takes many seconds
+per texture and suits only a small `--export`.
+
+* **Only what you play:** export the scenes you want first (`[debug]
+  export_textures`, above), turn the export off, and pass its folder with
+  `--export`. Then only those textures are made, each under the one name the
+  game used.
+* **Smaller:** with `--max-side 1024` the whole pack is about 14 GB.
+* **Too smooth or too grainy:** `--detail` (0.6) sets how much of the
+  original's grain is added back.
+
+Fonts, menus and the HUD are left as they are, so the button prompts
+ss-delta draws keep working. `--dry-run` shows the count and the size, and
+the script's first lines list every option.
 
 ## Troubleshooting
 
