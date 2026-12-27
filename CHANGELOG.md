@@ -6,6 +6,12 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+* Added `tools/hd-textures.py` to build a local BC7 HD texture pack from your
+  own dump using a spandrel/PyTorch upscaling model, plus language-pack
+  documentation in `docs/MODS.md` and `docs/BUILDING.md`.
+  [#93](https://github.com/vita-recomps/ss-delta/pull/93)
+  [#94](https://github.com/vita-recomps/ss-delta/pull/94)
+* Packaged macOS releases as symlink-preserving ZIP archives.
 * Added a hold-to-speed-up button (**F3** by default, configurable key or gamepad button/chord in `ss-delta.ini`, and live **2x / 3x / 4x** **Speed-up factor** in **Controls** settings). Automatically disengages during Ad Hoc multiplayer, menus, and system dialogs. [#90](https://github.com/vita-recomps/ss-delta/issues/90)
 * Fixed 16:9 clipping on stage load-in mist/streaks, hit blood splatters, and full-screen combat/completion flashes in **Expanded gameplay** on ultrawide displays. [#55](https://github.com/vita-recomps/ss-delta/issues/55)
 
