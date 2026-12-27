@@ -220,6 +220,23 @@ A mod that adds to one of the game's archives instead of replacing it
   `tables_from` that has it. A line in it starting with one of
   `conflicts` (rows another mod already added) stops the install.
 
+Three more fields make it a language pack, for players in
+[MODS](MODS.md#language-packs):
+
+* `language`: its `[game] language` key (`[a-z][a-z0-9_]{0,31}`), listed
+  after the game's own languages in the settings menu;
+* `language_label`: its name in the menu (default: the key, capitalized);
+* `base_language`: the game's own language it runs on, a string for every
+  title or an object by title ID (default: `english`).
+
+An installed language pack is kept in `ss-delta-mods/<id>/` but merged only
+while `[game] language` is its key, after the other mods on that archive. A
+pack isn't offered when its key is one of the game's own languages or the
+region's game lacks its base language, and a second pack for a language is
+refused at install. `ss-delta-mods/.merged` records which mods and versions
+each merged archive holds, so a change of language merges it again at the
+next start. Only player 1 writes.
+
 The front end merges it into the archive the game reads: the rePatch
 mod's (an undub's) or the game's own, written to `ux0/rePatch/<title>/`.
 The package itself is kept in `ux0/rePatch/<title>/ss-delta-mods/<id>/`
