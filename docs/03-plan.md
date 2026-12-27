@@ -27,6 +27,14 @@ and [D1](decisions.md):
 
 ---
 
+## After v0.9.0
+
+The [unreleased changes](../CHANGELOG.md#unreleased) include hold-to-speed-up
+and expanded gameplay effects fixes. Before the next release, check the
+configurable speed factors and automatic disengagement in menus, dialogs
+and Ad Hoc play. Recheck stage mist, hit effects and completion flashes
+on ultrawide displays. Keep these checks separate from the v0.9.0 results.
+
 ## v0.9.0 release scope
 
 * ☑ Ship the trophy viewer, exit prompt, memory-aware build job limit, and

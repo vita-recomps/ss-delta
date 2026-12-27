@@ -54,7 +54,7 @@ If `AGENTS.local.md` exists alongside this file (untracked, ignored by Git), rea
   aside rather than hunting further.
 - **Shared toolchain ([D17](docs/decisions.md)):** two git submodules, shared
   with utakata and also receiving changes from Re-NOVA. Their URLs in
-  `.gitmodules` are relative (`../vita3k`, `../recomp`). Fetch and reconcile
+  `.gitmodules` are relative (`../vita3k`, `../vita-recomp-kit`). Fetch and reconcile
   shared branch changes before pushing; never force-push. Commit and push
   submodule changes first, then update the parent gitlinks. In checkouts whose
   submodule clones lack a `github` remote, push by GitHub repository URL with
@@ -147,9 +147,9 @@ If `AGENTS.local.md` exists alongside this file (untracked, ignored by Git), rea
 - **Driving & scripted playtests (`v3kdrive.py`):**
   * `v3kdrive.py` never takes keyboard focus — don't add focus-stealing input
     without asking.
-  * `v3kdrive.py` uses a shared default input pipe across games (including
-    utakata). Before scripted input, check for another driver or game session
-    using it and wait for the pipe to be free.
+  * The pinned `v3kdrive.py` hashes the executable path for its pipe and
+    checks the server process. Older kits can share a pipe. Check for
+    active sessions and keep the default overlapping-launch guard.
   * Drive from the build folder with
     `python -I third_party/recomp/tools/v3kdrive.py <bin dir> --exe ss-delta.exe start`
     (pass `--exe` when `shinobido2.exe` is in the same folder).
