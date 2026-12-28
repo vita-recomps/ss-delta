@@ -78,6 +78,8 @@ Hoc Play. `--help` lists the command line.
 
 ## Making a release
 
+[![Release build](https://img.shields.io/github/actions/workflow/status/vita-recomps/ss-delta/release.yml?event=push&style=flat-square&label=release%20build)](https://github.com/vita-recomps/ss-delta/actions/workflows/release.yml)
+
 A release is the game's own folder: the front end, its files, and in
 `setup/` the importer (Python with Tk, and the recompiler kit), which builds
 the game on the player's computer the first time it starts
