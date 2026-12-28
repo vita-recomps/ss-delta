@@ -27,13 +27,12 @@ and [D1](decisions.md):
 
 ---
 
-## After v0.9.0
+## v0.9.1 release scope
 
-The [unreleased changes](../CHANGELOG.md#unreleased) include hold-to-speed-up
-and expanded gameplay effects fixes. Before the next release, check the
-configurable speed factors and automatic disengagement in menus, dialogs
-and Ad Hoc play. Recheck stage mist, hit effects and completion flashes
-on ultrawide displays. Keep these checks separate from the v0.9.0 results.
+* ☐ Ship hold-to-speed-up (`#90`), ultrawide Expanded gameplay effects fixes (`#55`), Android in-game add-on setup, `tools/hd-textures.py` + language-pack docs (`#93`/`#94`), and symlink-preserving macOS ZIP packaging.
+* ☐ Verify SHA-256 and GitHub build provenance for all four draft downloads.
+* ☐ Build from a dump on Windows using the draft ZIP and offline firmware; run a quest with NativeCPU, `"has the project's fixes"`, and zero native-to-JIT calls. Check configurable speed factors, auto-disengagement in menus/dialogs/Ad Hoc, and ultrawide stage mist, hit effects, and completion flashes.
+* ☐ Upgrade the Thor from v0.9.0 using the draft APK (preserving saves/settings) and run a quest with NativeCPU and no `"cannot load"` in `vita3k.log`. Deploy via Windows `--android` from the draft folder and run a quest again.
 
 ## v0.9.0 release scope
 

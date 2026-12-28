@@ -1,0 +1,126 @@
+name: Retry release macOS job
+
+on:
+  workflow_run:
+    workflows: ["Setup release"]
+    types: [completed]
+  schedule:
+    # Safety net in case a rerun does not trigger workflow_run.
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report the decision without restarting jobs
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  checks: read
+  actions: write
+
+concurrency:
+  group: retry-release-macos
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    if: github.repository == 'vita-recomps/ss-delta'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retry timed-out or unassigned macOS release jobs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          token = os.environ["GITHUB_TOKEN"]
+          dry_run = os.environ.get("DRY_RUN") == "1"
+          max_attempts = 20
+          max_age_hours = 48
+
+          def api(path, method="GET"):
+              req = urllib.request.Request(
+                  f"https://api.github.com{path}",
+                  method=method,
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "User-Agent": "retry-release-macos",
+                  },
+              )
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  body = resp.read().decode("utf-8")
+                  return json.loads(body) if body else {}
+
+          now = datetime.datetime.now(datetime.timezone.utc)
+          runs = api(f"/repos/{repo}/actions/workflows/release.yml/runs?per_page=5").get("workflow_runs", [])
+          retried = False
+          for run in runs:
+              run_id = run["id"]
+              status = run["status"]
+              conclusion = run["conclusion"]
+              attempt = run.get("run_attempt", 1)
+              created = datetime.datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+              age_h = (now - created).total_seconds() / 3600.0
+              if age_h > max_age_hours:
+                  continue
+              if status != "completed" or conclusion not in ("failure", "cancelled"):
+                  print(f"run {run_id}: status={status} conclusion={conclusion} (skip)")
+                  continue
+              if attempt >= max_attempts:
+                  print(f"run {run_id}: attempt {attempt} reached cap {max_attempts} (skip)")
+                  continue
+
+              jobs = api(f"/repos/{repo}/actions/runs/{run_id}/jobs?per_page=50").get("jobs", [])
+              mac_jobs = [j for j in jobs if "macos" in j["name"].lower()]
+              other_jobs = [j for j in jobs if "macos" not in j["name"].lower()]
+
+              if not mac_jobs:
+                  print(f"run {run_id}: no macOS job found (skip)")
+                  continue
+
+              # Only retry if every non-macOS job succeeded or was skipped (e.g. final draft release job)
+              other_bad = [j for j in other_jobs if j["conclusion"] not in ("success", "skipped")]
+              if other_bad:
+                  print(f"run {run_id}: non-macOS failures {[(j['name'], j['conclusion']) for j in other_bad]} (skip)")
+                  continue
+
+              retryable_mac = []
+              for j in mac_jobs:
+                  conc = j["conclusion"]
+                  if conc in ("cancelled", "timed_out"):
+                      retryable_mac.append(j["name"])
+                      continue
+                  if conc == "failure":
+                      anns = api(f"/repos/{repo}/check-runs/{j['id']}/annotations")
+                      msgs = " ".join(a.get("message", "") for a in anns).lower()
+                      if any(k in msgs for k in ("not acquired by runner", "exceeded the maximum execution time", "the operation was canceled", "timed out")):
+                          retryable_mac.append(j["name"])
+
+              if not retryable_mac:
+                  print(f"run {run_id}: macOS jobs not retryable {[(j['name'], j['conclusion']) for j in mac_jobs]} (skip)")
+                  continue
+
+              print(f"run {run_id} (attempt {attempt}): retryable macOS jobs = {retryable_mac}")
+              if not dry_run:
+                  api(f"/repos/{repo}/actions/runs/{run_id}/rerun-failed-jobs", method="POST")
+                  print(f"run {run_id}: triggered rerun-failed-jobs")
+                  retried = True
+              else:
+                  print(f"run {run_id}: dry-run enabled, not triggering rerun")
+
+          if not retried:
+              print("No release runs needed macOS retry.")
+          PY
