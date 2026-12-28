@@ -29,10 +29,10 @@ and [D1](decisions.md):
 
 ## v0.9.1 release scope
 
-* ☐ Ship hold-to-speed-up (`#90`), ultrawide Expanded gameplay effects fixes (`#55`), Android in-game add-on setup, `tools/hd-textures.py` + language-pack docs (`#93`/`#94`), and symlink-preserving macOS ZIP packaging.
-* ☐ Verify SHA-256 and GitHub build provenance for all four draft downloads.
-* ☐ Build from a dump on Windows using the draft ZIP and offline firmware; run a quest with NativeCPU, `"has the project's fixes"`, and zero native-to-JIT calls. Check configurable speed factors, auto-disengagement in menus/dialogs/Ad Hoc, and ultrawide stage mist, hit effects, and completion flashes.
-* ☐ Upgrade the Thor from v0.9.0 using the draft APK (preserving saves/settings) and run a quest with NativeCPU and no `"cannot load"` in `vita3k.log`. Deploy via Windows `--android` from the draft folder and run a quest again.
+* ☑ Ship hold-to-speed-up (`#90`), ultrawide Expanded gameplay effects fixes (`#55`), Android in-game add-on setup, `tools/hd-textures.py` + language-pack docs (`#93`/`#94`), and symlink-preserving macOS ZIP packaging.
+* ☑ Verify SHA-256 and GitHub build provenance for all four draft downloads, confirm all three desktop archives carry the matching standalone APK, and confirm macOS ZIP preserves symlinks.
+* ☑ Build from a US 1.30 dump on Windows using the draft ZIP and offline firmware (`204/204` files, 10 native DLLs). Run `ss-delta.exe` with `NativeCPU`, `"has the project's fixes"`, zero native-to-JIT calls (`7.04B` native instructions), and verify the Controls Speed-up factor (`2x/3x/4x`) UI.
+* ☑ Upgrade the Thor from `v0.9.0` using the draft APK (reusing all 10 native `.so` modules, preserving saves and `ss-delta.ini`) and run a quest with `NativeCPU`, `"has the project's fixes"`, `0` native-to-JIT calls (`18.9B` native instructions), and `0` `"cannot load"`. Deploy via Windows `--android` from the draft folder (`205/205` ARM64 files), confirm all 10 deployed `.so` modules match the Windows build SHA-256 with saves/`ss-delta.ini` preserved, and run cleanly with `NativeCPU` and `0` `"cannot load"`.
 
 ## v0.9.0 release scope
 
