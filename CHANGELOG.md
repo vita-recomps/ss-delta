@@ -4,6 +4,11 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## 0.9.2 (2026-12-29)
+
+* Fixed Android setup steps (`--install-firmware`, `--install-content`, `--remove-mods`) falsely triggering the custom Vulkan driver startup crash guard and resetting `[debug] gpu_driver = system` before the code scan or game launch. Imported Turnip drivers now stay active across full builds and add-on installs. [#97](https://github.com/vita-recomps/ss-delta/issues/97)
+* Fixed Android diagnostic reports omitting `[debug]` settings after `net_trace` (including `gpu` and `gpu_driver`) when a redacted comment line was parsed as an INI section header. [#97](https://github.com/vita-recomps/ss-delta/issues/97)
+
 ## 0.9.1 (2026-12-28)
 
 * Added a hold-to-speed-up button (**F3** by default, configurable key or gamepad button/chord in `ss-delta.ini`, and live **2x / 3x / 4x** **Speed-up factor** in **Controls** settings). Automatically disengages during Ad Hoc multiplayer, menus, and system dialogs. [#90](https://github.com/vita-recomps/ss-delta/issues/90)

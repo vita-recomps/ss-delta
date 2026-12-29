@@ -27,6 +27,13 @@ and [D1](decisions.md):
 
 ---
 
+## v0.9.2 release scope
+
+* ☑ Fix Android non-rendering CLI steps (`--install-firmware`, `--install-content`, `--remove-mods`) falsely tripping the Vulkan driver startup crash guard and resetting `[debug] gpu_driver = system` (`#97`), and fix Android diagnostic reports dropping `[debug]` keys after `net_trace` (`gpu`, `gpu_driver`).
+* ☐ Verify SHA-256 and GitHub build provenance for all draft downloads and confirm desktop archives carry the matching standalone APK.
+* ☐ Build from a 1.30 dump on Windows using the draft ZIP and offline firmware, and run a quest with `NativeCPU`, `"has the project's fixes"`, and zero native-to-JIT calls.
+* ☐ Verify the draft APK and Windows `--android` deploy on the connected Galaxy S23 over USB ADB (clean/upgrade setup, custom driver guard behavior, NativeCPU quest run, and `0` `"cannot load"`).
+
 ## v0.9.1 release scope
 
 * ☑ Ship hold-to-speed-up (`#90`), ultrawide Expanded gameplay effects fixes (`#55`), Android in-game add-on setup, `tools/hd-textures.py` + language-pack docs (`#93`/`#94`), and symlink-preserving macOS ZIP packaging.
