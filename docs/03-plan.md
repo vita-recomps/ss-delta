@@ -30,9 +30,9 @@ and [D1](decisions.md):
 ## v0.9.2 release scope
 
 * ☑ Fix Android non-rendering CLI steps (`--install-firmware`, `--install-content`, `--remove-mods`) falsely tripping the Vulkan driver startup crash guard and resetting `[debug] gpu_driver = system` (`#97`), and fix Android diagnostic reports dropping `[debug]` keys after `net_trace` (`gpu`, `gpu_driver`).
-* ☐ Verify SHA-256 and GitHub build provenance for all draft downloads and confirm desktop archives carry the matching standalone APK.
-* ☐ Build from a 1.30 dump on Windows using the draft ZIP and offline firmware, and run a quest with `NativeCPU`, `"has the project's fixes"`, and zero native-to-JIT calls.
-* ☐ Verify the draft APK and Windows `--android` deploy on the connected Galaxy S23 over USB ADB (clean/upgrade setup, custom driver guard behavior, NativeCPU quest run, and `0` `"cannot load"`).
+* ☑ Verify SHA-256 and GitHub build provenance for all four draft downloads (`--signer-repo vita-recomps/vita-recomp-kit`) and confirm all three desktop archives carry the matching standalone APK (`a22eba88...`).
+* ☑ Build from a US 1.30 dump on Windows using the draft ZIP and offline firmware (`204/204` files, 10 native DLLs) and run `ss-delta.exe` with `NativeCPU`, `"has the project's fixes"`, and `0` native-to-JIT calls (`2.25B` native instructions).
+* ☑ Verify the draft APK and Windows `--android` deploy (`205/205` ARM64 files, all 10 `.so` SHA-256 hashes matching) on the connected Galaxy S23 (`SM-S918B`, Adreno 740) over USB ADB: `--install-firmware` with Turnip T23 in `drivers/` did not arm `.pending` or reset `gpu_driver`, subsequent launch unpacked and injected Turnip T23 (`gpu_driver = auto`), and booted cleanly with `NativeCPU`, `"has the project's fixes"`, `0` native-to-JIT calls, and `0` `"cannot load"`.
 
 ## v0.9.1 release scope
 
